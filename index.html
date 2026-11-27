@@ -30,7 +30,8 @@ header .wrap{max-width:980px;margin:0 auto;display:flex;gap:clamp(16px,3vw,32px)
 .xi{flex:none;width:clamp(72px,12vw,104px);aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--gold);border-radius:14px;font:900 clamp(44px,7.5vw,64px)/1 "Noto Serif SC",serif;color:var(--gold);background:rgba(0,0,0,.12)}
 h1{font:900 clamp(32px,6vw,50px)/1.05 "Noto Serif SC",serif;margin:0;text-wrap:balance}
 .sub{margin:6px 0 0;opacity:.92}
-.lang{margin-left:auto;display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.sw{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.lang{display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
 .lang button{all:unset;cursor:pointer;padding:0 18px;min-height:44px;display:grid;place-items:center;font-weight:700;color:#fff}
 .lang button[aria-pressed=true]{background:var(--gold);color:#3a1a00}
 .lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
@@ -91,6 +92,11 @@ tr.cur td{background:#fff3c4!important;color:#2a1616}
 .ev.cur time,.ev.cur li b{color:#a51d1d}
 .ev.cur .dot{background:var(--gold);border-color:#a51d1d;box-shadow:0 0 0 5px rgba(212,167,44,.35)}
 .tag[hidden]{display:none}
+.myt{display:block;font-size:12px;font-weight:500;color:var(--soft);white-space:nowrap}
+.now .top .myt{color:rgba(255,255,255,.8)}
+.ev.cur .myt{color:#6d5555}
+.pst td:first-child,.pst .ev time{white-space:normal}
+.tznote{margin:0}
 .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
 .stop{margin:10px 0 0;background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;font-weight:700;border-left:6px solid var(--gold)}
 .part{font:700 13px/1 "Noto Sans SC",sans-serif;color:var(--soft);margin:22px 0 10px;padding-left:calc(var(--tw) + 32px)}
@@ -112,7 +118,7 @@ dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:700}
 .addr{font-weight:700}
 footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--line)}
 @media(max-width:600px){
-  .lang{margin-left:0}
+  .sw{margin-left:0}
   .tl{--tw:5.4rem}
   .ev time{font-size:15px;white-space:normal}
   .ev h3{font-size:16.5px}
@@ -139,9 +145,15 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
       <h1 id="title">Wedding Day Plan</h1>
       <p class="sub" id="subtitle"></p>
     </div>
+    <div class="sw">
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="b-en" aria-pressed="true">EN</button>
       <button type="button" id="b-zh" aria-pressed="false">中文</button>
+    </div>
+    <div class="lang" role="group" aria-label="Time zone">
+      <button type="button" id="z-my" aria-pressed="true">MYT</button>
+      <button type="button" id="z-pt" aria-pressed="false">PST</button>
+    </div>
     </div>
   </div>
 </header>
@@ -150,6 +162,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
   <section class="now" id="now" aria-live="polite"></section>
   <div class="controls">
     <div class="row" id="roles"></div>
+    <p class="note tznote" id="tznote" hidden></p>
   </div>
   <h2 id="summary"></h2>
   <table class="stack"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
@@ -338,6 +351,23 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}ca
 let lang=store.get('wd-lang','en');if(!T[lang])lang='en';
 let role=store.get('wd-role','');if(!["","b","g","c","u"].includes(role))role='';
 const fits=r=>!role||r.includes(role);
+let tz=store.get('wd-tz','my');if(tz!=='pt')tz='my';
+const toMin=(h,m,ap)=>(+h%12)*60+(+m)+(ap==='pm'?720:0);
+function pst(en){
+  const m=/^(~?)(\d{1,2}):(\d\d)(am|pm)?(?:–(\d{1,2}):(\d\d)(am|pm))?$/.exec(en);if(!m)return null;
+  let ap1=m[4],ap2=m[7];let a,b=null;
+  if(ap2){b=toMin(m[5],m[6],ap2);if(!ap1){ap1=ap2;if(toMin(m[2],m[3],ap1)>b)ap1='am'}}
+  a=toMin(m[2],m[3],ap1);
+  const day=x=>x-960<0?0:1,sh=x=>((x-960)%1440+1440)%1440;
+  const f=x=>{const h=Math.floor(x/60),mm=String(x%60).padStart(2,'0');return `${h%12||12}:${mm}`},ap=x=>x<720?'am':'pm';
+  const dw=lang==='zh'?['周五','周六']:['Fri','Sat'];
+  let t;
+  if(b===null)t=f(sh(a))+ap(sh(a));
+  else{const A=sh(a),B=sh(b);t=(ap(A)===ap(B)&&day(a)===day(b))?`${f(A)}–${f(B)}${ap(B)}`:`${f(A)}${ap(A)}–${f(B)}${ap(B)}`}
+  const d=dw[day(b===null?a:b)];
+  return (m[1]||'')+(lang==='zh'?`${d} ${t}`:`${t} ${d}`);
+}
+const TL=(label,en)=>{if(tz==='my'||!en)return label;const p=pst(en);return p?`${p}<span class="myt">${label} MYT</span>`:label};
 const mins=()=>(Date.now()-DAY0)/60000;
 const li=x=>Array.isArray(x)?`<li>${x[0]}<ul class="sub">${x[1].map(s=>`<li>${s}</li>`).join('')}</ul></li>`:`<li>${x}</li>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -354,13 +384,13 @@ function renderNow(){
     const days=Math.ceil(-s.t/1440);
     const first=s.idx[0];
     h=`<div class="top"><span class="lbl">${d.nowL}</span><b>${d.before(days)}</b></div>`;
-    if(first!==undefined)h+=`<div class="nx"><span class="lbl">${d.firstL}</span><time>${E[first].t}</time><span>${E[first].h}</span><span class="in">${d.inL} ${cd(d,ES[first]-s.t)}</span></div>`;
+    if(first!==undefined)h+=`<div class="nx"><span class="lbl">${d.firstL}</span><time>${TL(E[first].t,T.en.ev[first].t)}</time><span>${E[first].h}</span><span class="in">${d.inL} ${cd(d,ES[first]-s.t)}</span></div>`;
   }else{
     const late=s.next<0&&(s.cur<0||s.t-ES[s.cur]>120);
-    if(s.cur>=0&&!late)h=`<div class="top"><span class="lbl">${d.nowL}</span><time>${E[s.cur].t}</time><b>${E[s.cur].h}</b></div>`;
+    if(s.cur>=0&&!late)h=`<div class="top"><span class="lbl">${d.nowL}</span><time>${TL(E[s.cur].t,T.en.ev[s.cur].t)}</time><b>${E[s.cur].h}</b></div>`;
     else if(late)h=`<div class="top"><b>${s.t>1200?d.doneT:d.noneLeft}</b></div>`;
     else h=`<div class="top"><span class="lbl">${d.nowL}</span><b>${d.before(0)}</b></div>`;
-    if(s.next>=0)h+=`<div class="nx"><span class="lbl">${d.nextL}</span><time>${E[s.next].t}</time><span>${E[s.next].h}</span><span class="in">${d.inL} ${cd(d,ES[s.next]-s.t)}</span></div>`;
+    if(s.next>=0)h+=`<div class="nx"><span class="lbl">${d.nextL}</span><time>${TL(E[s.next].t,T.en.ev[s.next].t)}</time><span>${E[s.next].h}</span><span class="in">${d.inL} ${cd(d,ES[s.next]-s.t)}</span></div>`;
   }
   h+=`<div class="ft">${s.t>=0&&s.cur>=0?`<button class="btn" id="jump" type="button">${d.jump}</button>`:''}</div>`;
   $('now').innerHTML=h;
@@ -379,22 +409,25 @@ function render(){
   $('nav').innerHTML=d.nav.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
   $('roles').innerHTML=`<span>${d.show}</span>`+d.roles.map(([k,t])=>`<button type="button" class="chip" data-role="${k}" aria-pressed="${k===role}">${t}</button>`).join('');
   $('thead').innerHTML=d.head.map(h=>`<th>${h}</th>`).join('');
-  const rows=d.rows.map((r,i)=>fits(RR[i])?`<tr data-i="${i}"${r[3]?' class="hot"':''}>${r.slice(0,3).map(c=>`<td>${c}</td>`).join('')}</tr>`:'').join('');
+  const rows=d.rows.map((r,i)=>fits(RR[i])?`<tr data-i="${i}"${r[3]?' class="hot"':''}>${r.slice(0,3).map((c,j)=>`<td>${j?c:TL(c,T.en.rows[i][0])}</td>`).join('')}</tr>`:'').join('');
   $('tbody').innerHTML=rows;
   let lastPart='';
   $('tl').innerHTML=d.ev.map((e,i)=>{
     if(e.p)lastPart=e.p;
     if(!fits(ER[i]))return '';
     const tag=e.o?'ol':'ul';
-    return (e.p?`<li class="part" data-part="${e.p}">${d.parts[e.p]}</li>`:'')+`<li class="ev${e.k?' key':''}" data-i="${i}"><time>${e.t}</time><span class="dot"></span><div><h3>${e.h}<span class="tag" hidden>${d.nowTag}</span></h3>${e.l.length?`<${tag}>${e.l.map(li).join('')}</${tag}>`:''}${e.stop?`<p class="stop">${e.stop}</p>`:''}</div></li>`;
+    return (e.p?`<li class="part" data-part="${e.p}">${d.parts[e.p]}</li>`:'')+`<li class="ev${e.k?' key':''}" data-i="${i}"><time>${TL(e.t,T.en.ev[i].t)}</time><span class="dot"></span><div><h3>${e.h}<span class="tag" hidden>${d.nowTag}</span></h3>${e.l.length?`<${tag}>${e.l.map(li).join('')}</${tag}>`:''}${e.stop?`<p class="stop">${e.stop}</p>`:''}</div></li>`;
   }).join('');
   // drop part headings with nothing under them
   document.querySelectorAll('#tl .part').forEach(p=>{const n=p.nextElementSibling;if(!n||n.classList.contains('part'))p.remove()});
   const S=d.shuttle;
-  $('infoCards').innerHTML=`<div class="card"><h3>${S.h}</h3><p style="margin:0 0 10px">${S.lead}<br><span class="big">5:30pm</span><br>${S.where}</p><dl>${S.dl.map(([k,v])=>`<dt>${k}</dt><dd>${v==='TEL'?`<a href="${WA}" target="_blank" rel="noopener">+60 11-2773 9281</a>`:v}</dd>`).join('')}</dl><p class="note" style="margin:10px 0 0">${S.note}</p></div>`+
+  $('infoCards').innerHTML=`<div class="card"><h3>${S.h}</h3><p style="margin:0 0 10px">${S.lead}<br><span class="big">${TL(lang==='zh'?'下午5:30':'5:30pm','5:30pm')}</span><br>${S.where}</p><dl>${S.dl.map(([k,v])=>`<dt>${k}</dt><dd>${v==='TEL'?`<a href="${WA}" target="_blank" rel="noopener">+60 11-2773 9281</a>`:v}</dd>`).join('')}</dl><p class="note" style="margin:10px 0 0">${S.note}</p></div>`+
     `<div class="card"><h3>${d.places.h}</h3><ul style="list-style:none;padding:0">${d.places.items.map(([n,a,q])=>`<li style="margin:0 0 12px"><div>${n}</div><div class="addr">${esc(a)}</div><a href="${maps(q)}" target="_blank" rel="noopener">${d.places.open}</a></li>`).join('')}</ul></div>`;
-  $('chkCards').innerHTML=d.chk.map((c,ci)=>`<div class="card"><h3>${c.h}</h3><ul class="chk">${c.items.map((it,ii)=>{const id='chk-'+ci+'-'+ii;return `<li><label><input type="checkbox" id="${id}" ${store.get(id,'')==='1'?'checked':''}><span>${it[2]?`<time>${it[2]}</time> · `:''}${it[0]}<span class="zh2">${it[1]}</span></span></label></li>`}).join('')}</ul></div>`).join('')+`<p class="note" style="margin:0">${d.chkNote}</p>`;
+  $('chkCards').innerHTML=d.chk.map((c,ci)=>`<div class="card"><h3>${c.h}</h3><ul class="chk">${c.items.map((it,ii)=>{const id='chk-'+ci+'-'+ii;return `<li><label><input type="checkbox" id="${id}" ${store.get(id,'')==='1'?'checked':''}><span>${it[2]?`<time>${TL(it[2],T.en.chk[ci].items[ii][2])}</time> · `:''}${it[0]}<span class="zh2">${it[1]}</span></span></label></li>`}).join('')}</ul></div>`).join('')+`<p class="note" style="margin:0">${d.chkNote}</p>`;
   $('attCards').innerHTML=d.att.map(a=>`<div class="card"><h3>${a.h}</h3><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  document.body.classList.toggle('pst',tz==='pt');
+  $('z-my').setAttribute('aria-pressed',tz==='my');$('z-pt').setAttribute('aria-pressed',tz==='pt');
+  $('tznote').hidden=tz!=='pt';$('tznote').textContent=lang==='zh'?'正在显示美国太平洋时间（PST），下方小字为马来西亚时间。说明文字里提到的时间仍为马来西亚时间。':'Showing US Pacific time (PST), with Malaysia time underneath. Times mentioned inside the notes are still Malaysia time.';
   $('b-en').setAttribute('aria-pressed',lang==='en');$('b-zh').setAttribute('aria-pressed',lang==='zh');
   renderNow();
 }
@@ -404,6 +437,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.matches('.chk input'))store.set(e.target.id,e.target.checked?'1':'')});
 $('b-en').addEventListener('click',()=>{lang='en';store.set('wd-lang',lang);render()});
 $('b-zh').addEventListener('click',()=>{lang='zh';store.set('wd-lang',lang);render()});
+$('z-my').addEventListener('click',()=>{tz='my';store.set('wd-tz',tz);render()});
+$('z-pt').addEventListener('click',()=>{tz='pt';store.set('wd-tz',tz);render()});
 render();
 const tick=setInterval(renderNow,30000);
 }
