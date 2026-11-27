@@ -181,10 +181,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px
 /* Wedding day: Sat 28 Nov 2026, Malaysia time (UTC+8, no daylight saving) */
 const DAY0=Date.UTC(2026,10,27,16,0); // 00:00 on 28 Nov in Malaysia
 /* start minutes after midnight and who each timeline step is for: b bridesmaids, g groomsmen, c bride & groom, f families, u guests */
-const ES=[210,270,360,375,420,495,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
-const ER=["b","cf","bcf","g","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
-const RR=["b","cf","bcf","g","bgcf","bg","bgcf","bgcf","f","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
-const RS=[210,270,360,375,420,495,495,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
+const ES=[210,270,360,375,435,450,460,465,495,500,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
+const ER=["b","cf","bcf","g","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
+const RR=["b","cf","bcf","g","bgcf","bgcf","bgcf","bgcf","bg","bgcf","bgcf","f","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
+const RS=[210,270,360,375,435,450,460,465,495,495,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
 const WA="https://wa.me/601127739281";
 const ADDR="3 Jalan Puncak Bayu 7, Taman Pulai Bayu, 81300 Johor Bahru";
 const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
@@ -204,8 +204,11 @@ en:{title:"Wedding Day Plan",sub:"Terisa & Adam · Saturday 28 November 2026 · 
  ["4:30am","Adam gets makeup artist from the lobby; makeup in Adam's room","Adam, Sophie"],
  ["6:00am","Matchmaker arrives; hair-combing ceremony","Matchmaker, Terisa"],
  ["6:15am","Meet in hotel lobby (batik shirt, black pants, black shoes)","Groomsmen"],
- ["7:00am","Groomsmen arrive: honking, fireworks, gatecrash","Everyone"],
- ["8:15am","Games over — hard stop","Ray, Isabella",1],
+ ["7:15am","Groomsmen arrive: honking, fireworks, gatecrash","Everyone"],
+ ["7:30am","Game 1 downstairs: Super Ring, then pose for a photo","Groomsmen"],
+ ["7:40am","Go upstairs; Adam's compliments at the bedroom door","Adam, groomsmen"],
+ ["~7:45am","Enter the room; Q&A for photos (until 8:15)","Adam, Terisa"],
+ ["8:15am","Shoes on, unveil the bride — games over","Ray, Isabella",1],
  ["8:15–8:30am","Ceremonies; Terisa sent out; split money","Couple, parents, Isabella"],
  ["8:30am","Leave for St Giles room 2710","Everyone"],
  ["9:00am","Adam's parents ready in the lobby","Adam's parents"],
@@ -227,7 +230,7 @@ en:{title:"Wedding Day Plan",sub:"Terisa & Adam · Saturday 28 November 2026 · 
  {t:"4:30am",h:"Makeup (groom's side)",l:["Adam picks up the makeup artist from the lobby and brings them to his room","Makeup for Adam and Sophie"]},
  {t:"6:00am",h:"Matchmaker arrives at Terisa's house",l:["Hair-combing ceremony"]},
  {t:"6:15am",h:"Groomsmen meet in the hotel lobby",l:["Dress code: batik shirt, black pants, black shoes","Leave so they reach Terisa's by 7:00"]},
- {t:"7:00am",k:1,h:"Groomsmen arrive (gatecrash starts)",o:1,l:[
+ {t:"7:15am",k:1,h:"Groomsmen arrive (gatecrash starts)",o:1,l:[
   "Ray messages Isabella that the groomsmen are close",
   "The van honks from the driveway, and fireworks go off right away",
   "Photographer and videographer are already in place",
@@ -235,11 +238,11 @@ en:{title:"Wedding Day Plan",sub:"Terisa & Adam · Saturday 28 November 2026 · 
   "<b>Car door:</b> Adam rolls down his window and gives the brother a red packet. The brother opens the door.",
   "<b>Main gate:</b> Pay to get in",
   "<b>Main door:</b> 6 envelopes go to the bridesmaids, then the door opens",
-  ["<b>Games:</b> The groomsmen have 10 envelopes to bribe their way out of games",[
-   "<b>Game 1 (downstairs):</b> Super Ring. Pass the ring between the groomsmen 6 times using toothpicks, then copy the funny poses in the photos (props provided). Once done, everyone goes upstairs.",
-   "<b>Game 2 (bride's bedroom door):</b> Adam says why he loves Terisa (about 3 lines; English is fine). Then the door opens.",
-   "<b>Game 3 (inside the room):</b> Terisa asks 8 questions, and Adam needs 6 right to pass. Each right answer earns a photo of the couple, and each wrong answer costs a red packet. Then he puts the photos in order by date."]],
-  "Win the wedding shoes, and Adam puts them on Terisa","Unveil the bride"],
+  "The groomsmen have 10 envelopes to bribe their way out of games"]},
+ {t:"7:30am",h:"Game 1 (downstairs): Super Ring",l:["Pass the ring between the groomsmen 6 times using toothpicks","Draw a pose and copy it for a photo (props provided)","Once done, everyone goes upstairs"]},
+ {t:"7:40–7:45am",h:"Upstairs: Game 2 at the bride's bedroom door",l:["Adam says why he loves Terisa (about 3 lines; English is fine)","Then the door opens"]},
+ {t:"~7:45–8:15am",h:"Game 3 (inside the room): Q&A for photos",l:["Terisa asks 8 questions, and Adam needs 6 right to pass","Each right answer earns a photo of the couple, and each wrong answer costs a red packet","Adam puts the photos in order by date"]},
+ {t:"8:15am",k:1,h:"Shoes on, unveil the bride",l:["After the photos, Adam wins the wedding shoes and puts them on Terisa","Unveil the bride"],
   stop:"Hard stop: games end by 8:15 at the latest. Ray and Isabella keep things moving."},
  {t:"8:15–8:30am",h:"Ceremonies after the unveiling",l:["Bridesmaids can eat, watch or help the bride","Mum and Dad send Terisa out","Isabella collects all the money and splits it <b>evenly</b> among the bridesmaids","Everyone eat, drink water and look after yourselves"]},
  {p:"p2",t:"8:30am",k:1,h:"Leave for St Giles, room 2710 (stands in for the husband's home)",l:["Terisa and family leave the house","Bridesmaids and groomsmen ride over by car","<b>Isabella:</b> bring the Longchamp bag and the hair accessories","Adam's parents are dressed and waiting by 9:00. Call them when you set off, then bring them up from the lobby to the room."]},
@@ -282,8 +285,11 @@ zh:{title:"婚礼当天流程表",sub:"Terisa & Adam · 2026年11月28日（星�
  ["凌晨4:30","Adam 到大堂接化妆师；在 Adam 房间化妆","Adam、Sophie"],
  ["早上6:00","媒人到；上头仪式","媒人、Terisa"],
  ["早上6:15","酒店大堂集合（峇迪衬衫、黑裤、黑皮鞋）","兄弟们"],
- ["早上7:00","兄弟团到：按喇叭、放烟花、接亲","全体"],
- ["早上8:15","游戏必须结束","Ray、Isabella",1],
+ ["早上7:15","兄弟团到：按喇叭、放烟花、接亲","全体"],
+ ["早上7:30","楼下游戏1：Super Ring，抽一个 pose 拍照","兄弟们"],
+ ["早上7:40","上楼；Adam 在房门外说情话","Adam、兄弟们"],
+ ["约7:45","进房；问答换照片（至8:15）","Adam、Terisa"],
+ ["早上8:15","给鞋、揭头纱——游戏结束","Ray、Isabella",1],
  ["早上8:15–8:30","仪式；送新娘出门；分红包","新人、父母、Isabella"],
  ["早上8:30","出发去 St Giles 2710号房","全体"],
  ["早上9:00","Adam 父母在大堂准备好","Adam 父母"],
@@ -305,7 +311,7 @@ zh:{title:"婚礼当天流程表",sub:"Terisa & Adam · 2026年11月28日（星�
  {t:"凌晨4:30",h:"化妆（男方）",l:["Adam 到大堂接化妆师，带到他的房间","为 Adam 和 Sophie 化妆"]},
  {t:"早上6:00",h:"媒人到达 Terisa 家",l:["上头仪式（梳头等）"]},
  {t:"早上6:15",h:"兄弟们在酒店大堂集合",l:["服装：峇迪衬衫、黑裤、黑皮鞋","出发，7:00前到达 Terisa 家"]},
- {t:"早上7:00",k:1,h:"兄弟团到达（接亲开始）",o:1,l:[
+ {t:"早上7:15",k:1,h:"兄弟团到达（接亲开始）",o:1,l:[
   "Ray 发信息通知 Isabella 兄弟团快到了",
   "车子在车道上按喇叭，马上放烟花",
   "摄影师和摄像师已就位",
@@ -313,11 +319,11 @@ zh:{title:"婚礼当天流程表",sub:"Terisa & Adam · 2026年11月28日（星�
   "<b>车门：</b>Adam 摇下车窗，给新娘的弟弟/哥哥红包，由他开车门",
   "<b>大门：</b>付红包才能进",
   "<b>正门：</b>6个红包交给姐妹们，然后开门",
-  ["<b>游戏：</b>兄弟团准备了10个红包，可用来“贿赂”跳过游戏",[
-   "<b>游戏1（楼下）：</b>Super Ring。兄弟们用牙签把 super ring 传6次，然后照着照片摆出搞笑姿势（有道具）。完成后大家上楼",
-   "<b>游戏2（新娘房门）：</b>Adam 说出他爱 Terisa 的理由（约3句，可用英文），然后开门",
-   "<b>游戏3（房间内）：</b>Terisa 问8个问题，Adam 答对6题才过关。答对得一张新人照片，答错给一个红包。最后按日期顺序排好照片"]],
-  "赢得婚鞋，由 Adam 为 Terisa 穿上","揭开新娘头纱"],
+  "兄弟团准备了10个红包，可用来“贿赂”跳过游戏"]},
+ {t:"早上7:30",h:"游戏1（楼下）：Super Ring",l:["兄弟们用牙签把 super ring 传6次","抽一个 pose，照着摆姿势拍照（有道具）","完成后大家上楼"]},
+ {t:"早上7:40–7:45",h:"上楼：游戏2（新娘房门）",l:["Adam 说出他爱 Terisa 的理由（约3句，可用英文）","然后开门"]},
+ {t:"约7:45–8:15",h:"游戏3（房间内）：问答换照片",l:["Terisa 问8个问题，Adam 答对6题才过关","答对得一张新人照片，答错给一个红包","Adam 按日期顺序排好照片"]},
+ {t:"早上8:15",k:1,h:"给鞋、揭头纱",l:["给完照片后，Adam 赢得婚鞋，为 Terisa 穿上","揭开新娘头纱"],
   stop:"最迟8:15结束游戏。由 Ray 和 Isabella 负责控制时间。"},
  {t:"早上8:15–8:30",h:"揭头纱后的仪式",l:["姐妹们可以去吃东西、观礼或帮忙新娘","爸爸妈妈送 Terisa 出门","Isabella 收齐所有红包，<b>平均</b>分给姐妹们","大家记得吃东西、喝水，照顾好自己"]},
  {p:"p2",t:"早上8:30",k:1,h:"出发前往 St Giles 2710号房（代表男方家）",l:["Terisa 和家人出门","姐妹们和兄弟们一起坐车前往","<b>Isabella：</b>带上 Longchamp 包和头饰","Adam 的父母需在9:00前穿戴整齐准备好。出发时打电话通知他们，然后到大堂接他们上房间"]},
