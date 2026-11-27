@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Day Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, festive, practical — a run sheet friends glance at on their phones on the day
+IDEA: a red wedding invitation card with gold edging, turned into a live running order
+PICTURE: the "now / next" card up top, then the schedule with big hanging times down a gold thread
+COLOUR and TYPE: wedding red field, gold thread, white paper; Noto Serif SC titles, Noto Sans SC body
+LAYOUT: red header with 囍 and language switch, sticky section tabs, now card, filters, summary, timeline, info
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1a0e0e);--ink:light-dark(#2a1616,#f6ece6);--soft:light-dark(#6d5555,#c9b3ab);
+  --red:#a51d1d;--red2:light-dark(#a51d1d,#e0605a);--gold:#d4a72c;--gold2:light-dark(#9c7410,#e2bd55);
+  --paper:light-dark(#fdf7ee,#241414);--line:light-dark(#efe1cc,#3d2523);--hot:light-dark(#fde6e2,#3a1514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red2)}
+button{font:inherit}
+header{background:var(--red);color:#fff;padding:clamp(26px,5vw,52px) max(5vw,16px) clamp(22px,4vw,36px);position:relative;overflow:hidden;border-bottom:4px solid var(--gold)}
+header .wrap{max-width:980px;margin:0 auto;display:flex;gap:clamp(16px,3vw,32px);align-items:center;flex-wrap:wrap;position:relative}
+.xi{flex:none;width:clamp(72px,12vw,104px);aspect-ratio:1;display:grid;place-items:center;border:2px solid var(--gold);border-radius:14px;font:900 clamp(44px,7.5vw,64px)/1 "Noto Serif SC",serif;color:var(--gold);background:rgba(0,0,0,.12)}
+h1{font:900 clamp(32px,6vw,50px)/1.05 "Noto Serif SC",serif;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;opacity:.92}
+.lang{margin-left:auto;display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:0 18px;min-height:44px;display:grid;place-items:center;font-weight:700;color:#fff}
+.lang button[aria-pressed=true]{background:var(--gold);color:#3a1a00}
+.lang button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+header svg{position:absolute;right:-40px;top:-40px;width:260px;opacity:.12;pointer-events:none}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{max-width:980px;margin:0 auto;display:flex;gap:8px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--red2);font-weight:700;font-size:14px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{border-color:var(--gold);outline:none}
+main{max-width:980px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+h2{font:900 clamp(24px,4vw,32px)/1.1 "Noto Serif SC",serif;color:var(--red2);margin:40px 0 14px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+h3{margin:0;font-size:18px;line-height:1.35}
+
+/* now card */
+.now{margin-top:24px;border:2px solid var(--gold);border-radius:16px;overflow:hidden;background:var(--paper)}
+.now .top{background:var(--red);color:#fff;padding:16px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.now .lbl{font-size:13px;font-weight:700;color:var(--gold);flex:none}
+.now .top b{font-size:clamp(19px,3.4vw,24px);line-height:1.3}
+.now .top time{font-weight:900;font-size:clamp(19px,3.4vw,24px);white-space:nowrap}
+.now .nx{padding:14px 18px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.now .nx .lbl{color:var(--soft)}
+.now .nx time{font-weight:900;color:var(--red2);white-space:nowrap}
+.now .in{margin-left:auto;font-weight:900;color:var(--red2);background:var(--hot);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.now .ft{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:0 18px 16px}
+.btn{cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--red2);background:var(--red);color:#fff;font-weight:700}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+.controls{margin-top:18px;display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>span{font-size:14px;font-weight:700;color:var(--soft);margin-right:4px}
+.chip{cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;font-size:14px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+
+/* summary */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--red);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--paper)}
+td:first-child{white-space:nowrap;font-weight:700;color:var(--red2)}
+tr.hot td{background:var(--hot)!important;color:var(--red2);font-weight:700;border-block:2px solid var(--red2)}
+tr.past td{opacity:.5}
+tr.cur td{background:#fff3c4!important;color:#2a1616}
+.empty{color:var(--soft);padding:12px 0}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative;--tw:8.2rem}
+.tl::before{content:"";position:absolute;left:calc(var(--tw) + 15px);top:8px;bottom:8px;width:2px;background:var(--gold)}
+.ev{display:grid;grid-template-columns:var(--tw) 32px minmax(0,1fr);padding:8px 0 16px;border-radius:12px;scroll-margin-top:80px}
+.ev time{font-weight:900;font-size:18px;color:var(--red2);text-align:right;white-space:nowrap;line-height:1.35}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);margin:5px auto 0;position:relative;z-index:1}
+.ev.key .dot{background:var(--red);border-color:var(--red)}
+.ev ul,.ev ol{margin:6px 0 0;padding-left:20px}
+.ev li{margin:3px 0}
+.ev li b{color:var(--red2)}
+.ev .sub li{list-style:circle}
+.ev.past{opacity:.5}
+.ev.cur{background:#fff3c4;color:#2a1616;opacity:1}
+.ev.cur time,.ev.cur li b{color:#a51d1d}
+.ev.cur .dot{background:var(--gold);border-color:#a51d1d;box-shadow:0 0 0 5px rgba(212,167,44,.35)}
+.tag[hidden]{display:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.stop{margin:10px 0 0;background:var(--red);color:#fff;border-radius:10px;padding:12px 14px;font-weight:700;border-left:6px solid var(--gold)}
+.part{font:700 13px/1 "Noto Sans SC",sans-serif;color:var(--soft);margin:22px 0 10px;padding-left:calc(var(--tw) + 32px)}
+
+/* info cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h3{color:var(--red2);margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:4px 0}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px}
+dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:700}
+.big{font:900 clamp(26px,5vw,34px)/1.1 "Noto Sans SC",sans-serif;color:var(--red2);white-space:nowrap}
+.chk{list-style:none;padding:0!important}
+.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:5px 0}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--red)}
+.chk input:checked+span{text-decoration:line-through;color:var(--soft)}
+.chk time{font-weight:700;color:var(--red2);white-space:nowrap}
+.zh2{display:block;font-size:14px;color:var(--soft)}
+.addr{font-weight:700}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px;border-top:1px solid var(--line)}
+@media(max-width:600px){
+  .lang{margin-left:0}
+  .tl{--tw:5.4rem}
+  .ev time{font-size:15px;white-space:normal}
+  .ev h3{font-size:16.5px}
+  .now .in{margin-left:0}
+  table{font-size:13px}
+  .stack thead{display:none}
+  .stack tr{display:grid;grid-template-columns:6.9em minmax(0,1fr);column-gap:8px;padding:9px 8px;border-bottom:1px solid var(--line)}
+  .stack td{border:0;padding:0;white-space:normal}
+  .stack td:first-child{grid-row:span 2;white-space:nowrap}
+  .stack td:nth-child(3){color:var(--soft);font-size:13px}
+  .stack tbody tr:nth-child(even) td{background:none}.stack tbody tr:nth-child(even){background:var(--paper)}
+  .stack tr.hot{background:var(--hot)!important}.stack tr.hot td{border:0}
+  .stack tr.cur{background:#fff3c4!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#d4a72c" stroke-width="3"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/></g></svg>
+  <div class="wrap">
+    <div class="xi" aria-hidden="true">囍</div>
+    <div>
+      <h1 id="title">Wedding Day Plan</h1>
+      <p class="sub" id="subtitle"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="b-en" aria-pressed="true">EN</button>
+      <button type="button" id="b-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+<nav><div class="scroll" id="nav"></div></nav>
+<main>
+  <section class="now" id="now" aria-live="polite"></section>
+  <div class="controls">
+    <div class="row" id="roles"></div>
+  </div>
+  <h2 id="summary"></h2>
+  <table class="stack"><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table>
+  <h2 id="timeline"></h2>
+  <ol class="tl" id="tl"></ol>
+  <h2 id="info"></h2>
+  <div class="cards" id="infoCards"></div>
+  <h2 id="checklist"></h2>
+  <div class="cards" id="chkCards"></div>
+  <h2 id="attire"></h2>
+  <div class="cards" id="attCards"></div>
+</main>
+<footer id="foot"></footer>
+<script>
+{
+/* Wedding day: Sat 28 Nov 2026, Malaysia time (UTC+8, no daylight saving) */
+const DAY0=Date.UTC(2026,10,27,16,0); // 00:00 on 28 Nov in Malaysia
+/* start minutes after midnight and who each timeline step is for: b bridesmaids, g groomsmen, c bride & groom, f families, u guests */
+const ES=[210,270,360,375,420,495,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
+const ER=["b","cf","bcf","g","bgcf","bgcf","bgcf","bgcf","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
+const RR=["b","cf","bcf","g","bgcf","bg","bgcf","bgcf","f","bgcf","bgcf","bcf","c","cf","c","c","cf","cf","f","cf","bgu","bgu"];
+const RS=[210,270,360,375,420,495,495,510,540,630,660,690,780,810,840,870,930,960,975,1020,1050,1080];
+const WA="https://wa.me/601127739281";
+const ADDR="3 Jalan Puncak Bayu 7, Taman Pulai Bayu, 81300 Johor Bahru";
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const T={
+en:{title:"Wedding Day Plan",sub:"Terisa & Adam · Saturday 28 November 2026 · Johor Bahru",summary:"Quick summary",timeline:"Full timeline",info:"Shuttle & addresses",checklist:"Groom's morning checklist",attire:"Attire care",
+ head:["Time","What","Who"],foot:"All times are Malaysia time. Ray and Isabella keep the games on schedule.",
+ nav:[["now","Now"],["summary","Summary"],["timeline","Timeline"],["info","Shuttle"],["checklist","Checklist"],["attire","Attire"]],
+ parts:{p1:"Morning at Terisa's house",p2:"St Giles hotel",p3:"Back at Terisa's house",p4:"Banquet"},
+ roles:[["","Everyone"],["b","Bridesmaids"],["g","Groomsmen"],["c","Bride & groom"],["u","Guests"]],
+ show:"Show:",
+ nowL:"Now",nextL:"Next",inL:"in",jump:"Jump to now in the timeline",nowTag:"Now",
+ before:d=>d>1?`The wedding is in ${d} days`:d===1?"The wedding is tomorrow":"The wedding is today",
+ firstL:"First up",doneT:"That's a wrap — enjoy the banquet!",noneLeft:"Nothing else scheduled for this group",
+ fmt:(h,m)=>h?`${h} h ${m} min`:`${m} min`,
+ rows:[
+ ["3:30am","Arrive at Terisa's (batik top + skirt)","Bridesmaids"],
+ ["4:30am","Adam gets makeup artist from the lobby; makeup in Adam's room","Adam, Sophie"],
+ ["6:00am","Matchmaker arrives; hair-combing ceremony","Matchmaker, Terisa"],
+ ["6:15am","Meet in hotel lobby (batik shirt, black pants, black shoes)","Groomsmen"],
+ ["7:00am","Groomsmen arrive: honking, fireworks, gatecrash","Everyone"],
+ ["8:15am","Games over — hard stop","Ray, Isabella",1],
+ ["8:15–8:30am","Ceremonies; Terisa sent out; split money","Couple, parents, Isabella"],
+ ["8:30am","Leave for St Giles room 2710","Everyone"],
+ ["9:00am","Adam's parents ready in the lobby","Adam's parents"],
+ ["10:30am","Leave St Giles (latest) with Adam's parents","Everyone"],
+ ["11:00am","Back at Terisa's: welcome, tangyuan, rings","Couple, families"],
+ ["~11:30am","Tea ceremony (1.5–2 hrs); Cindy + 1 bridesmaid log money","Families"],
+ ["1:00–1:30pm","Photos at Terisa's house","Couple"],
+ ["1:30–2:00pm","Rest and change","Couple"],
+ ["2:00pm","Leave for banquet hall","Couple"],
+ ["2:30pm","Terisa's makeup at the hall","Terisa"],
+ ["3:30pm","Leave for the venue","Adam, Sophie"],
+ ["4:00pm","Adam's and Sophie's makeup at the venue","Adam, Sophie"],
+ ["4:15pm","Head to venue, wait in lobby for transport with Edwin","Collin + parents, Edwin"],
+ ["5:00pm","Rehearsal","Bride and groom's families only"],
+ ["5:30pm","Shuttle: meet at St Giles lobby (Ground Floor)","Guests taking the shuttle"],
+ ["6:00pm","Arrive at venue (closed-toe shoes, Hainan summer vibe)","Guests, bridesmaids, groomsmen"]],
+ ev:[
+ {p:"p1",t:"3:30am",h:"Bridesmaids arrive at Terisa's house",l:["Dress code: batik top and skirt"]},
+ {t:"4:30am",h:"Makeup (groom's side)",l:["Adam picks up the makeup artist from the lobby and brings them to his room","Makeup for Adam and Sophie"]},
+ {t:"6:00am",h:"Matchmaker arrives at Terisa's house",l:["Hair-combing ceremony"]},
+ {t:"6:15am",h:"Groomsmen meet in the hotel lobby",l:["Dress code: batik shirt, black pants, black shoes","Leave so they reach Terisa's by 7:00"]},
+ {t:"7:00am",k:1,h:"Groomsmen arrive (gatecrash starts)",o:1,l:[
+  "Ray messages Isabella that the groomsmen are close",
+  "The van honks from the driveway, and fireworks go off right away",
+  "Photographer and videographer are already in place",
+  "The matchmaker waits outside for Adam",
+  "<b>Car door:</b> Adam rolls down his window and gives the brother a red packet. The brother opens the door.",
+  "<b>Main gate:</b> Pay to get in",
+  "<b>Main door:</b> 6 envelopes go to the bridesmaids, then the door opens",
+  ["<b>Games:</b> The groomsmen have 10 envelopes to bribe their way out of games",[
+   "<b>Game 1:</b> Bite “I love you” out of bread",
+   "<b>Game 2:</b> Draw a picture, then copy the pose in it",
+   "<b>Game 3:</b> Pass keropok mouth to mouth",
+   "<b>Game 4:</b> Everyone draws Terisa with pen and paper, and she guesses which one is Adam's. Meanwhile a song plays, and anyone who doesn't squat on the keyword gets hit with the hammer.",
+   "<b>Game 5:</b> Adam names the reasons he loves Terisa"]],
+  ["<b>Final gate (bride's bedroom door):</b>",[
+   "Answer questions correctly to collect photos","Put the photos in order by year",
+   "Win the wedding shoes, and Adam puts them on Terisa","Unveil the bride"]]],
+  stop:"Hard stop: games end by 8:15 at the latest. Ray and Isabella keep things moving."},
+ {t:"8:15–8:30am",h:"Ceremonies after the unveiling",l:["Bridesmaids can eat, watch or help the bride","Mum and Dad send Terisa out","Isabella collects all the money and splits it <b>evenly</b> among the bridesmaids","Everyone eat, drink water and look after yourselves"]},
+ {p:"p2",t:"8:30am",k:1,h:"Leave for St Giles, room 2710 (stands in for the husband's home)",l:["Terisa and family leave the house","Bridesmaids and groomsmen ride over by car","Adam's parents are dressed and waiting by 9:00. Call them when you set off, then bring them up from the lobby to the room."]},
+ {t:"9:00–10:30am",h:"At the hotel room",l:["Terisa changes outfits and takes off the veil","Photo session, including photos with the parents","Bring the basket of oranges from the matchmaker from the room out with you"]},
+ {t:"10:30am",h:"Leave St Giles (at the latest) with Adam's parents",l:[]},
+ {p:"p3",t:"11:00am",k:1,h:"Arrive at Terisa's house",l:["The family welcomes Terisa","Eat tangyuan","Exchange rings"]},
+ {t:"~11:30am",h:"Tea ceremony (1.5–2 hours)",l:["Cindy and another bridesmaid collect the money and write down who gave it"]},
+ {t:"1:00–1:30pm",h:"More photos at Terisa's house",l:[]},
+ {t:"1:30–2:00pm",h:"Bride and groom rest and change",l:["Sophie stays back at Terisa's house","Parents can go back","Transport: TBD"]},
+ {p:"p4",t:"2:00pm",k:1,h:"Leave for the banquet hall",l:[]},
+ {t:"2:30pm",h:"Arrive at the banquet hall",l:["Terisa does her makeup there"]},
+ {t:"3:30pm",h:"Adam and Sophie leave for the venue",l:[]},
+ {t:"4:00pm",h:"Adam's and Sophie's makeup at the venue",l:[]},
+ {t:"4:15pm",h:"Collin heads to the venue with his parents",l:["Wait in the main lobby with Edwin for the arranged transport"]},
+ {t:"5:00pm",h:"Rehearsal at the venue",l:["Bride and groom's families only","Bridesmaids and groomsmen don't need to be there"]},
+ {t:"5:30pm",h:"Shuttle: meet at St Giles Hotel lobby (Ground Floor)",l:["For everyone taking the evening shuttle to the banquet","The van leaves as soon as everyone is there","Details under Shuttle & addresses"]},
+ {t:"6:00pm",k:1,h:"Guests, bridesmaids and groomsmen arrive at the venue",l:["YiJia Theme Banquet (AB Hall)","Dress code: closed-toe shoes, Hainan summer vibe"]}],
+ shuttle:{h:"Evening shuttle to the banquet",lead:"Be at the lobby by",where:"St Giles Hotel lobby, Ground Floor",
+   dl:[["Driver","Jeff"],["Contact","TEL"],["Vehicle","16-seater van"],["Plate","JYW6218"],["Going to","YiJia Theme Banquet (AB Hall)"]],
+   note:"The shuttle arrives on time and leaves as soon as everyone is there. Running late or any problems? Call on WhatsApp."},
+ places:{h:"Addresses",items:[["Terisa's house",ADDR,ADDR],["St Giles Hotel (room 2710)","St Giles Hotel, Johor Bahru","St Giles Hotel Johor Bahru"],["Banquet: YiJia Theme Banquet (AB Hall)","YiJia Theme Banquet, Johor Bahru","YiJia Theme Banquet Johor Bahru"]],open:"Open in Maps"},
+ chk:[{h:"Things to prepare",zh:1,items:[["Wedding rings","结婚戒指"],["Bridal bouquet","新娘手捧花"],["Red envelopes for door games","接亲游戏红包"]]},
+      {h:"Morning responsibilities",zh:1,items:[["Pick up the makeup artist from the hotel lobby","到酒店大堂接化妆师","4:30am"],["Confirm all groomsmen are ready","确认兄弟团已准备就绪"],["Hand red envelopes and backup cash to Brandon","将红包及备用现金交给 Brandon"],["Confirm bouquet and ceremony items are packed","确认手捧花及仪式用品已备齐"],["Depart from the hotel","从酒店出发","6:15–6:30am"]]}],
+ chkNote:"Ticks are saved on this phone only.",
+ att:[{h:"Morning bridal attire (Xiu He)",l:["When holding incense during the ceremony, be careful not to burn the outfit.","If any decorative chains or beads fall off, pick them up and return them to the bridal boutique."]},
+      {h:"Evening gown & embellished wedding gown",l:["Be careful around red wine, cigarette butts and soft drinks. Stains or damage from these may be permanent.","Watch out for guests in high heels so they don't step on or damage the gown."]},
+      {h:"Groom's traditional attire (Ma Kua)",l:["Wear an undershirt underneath in the morning, and make sure its neckline doesn't show.","Wear black dress trousers with it."]}]},
+zh:{title:"婚礼当天流程表",sub:"Terisa & Adam · 2026年11月28日（星期六）· 新山",summary:"快速一览",timeline:"完整流程",info:"接驳车与地址",checklist:"新郎早晨清单",attire:"礼服注意事项",
+ head:["时间","事项","负责人"],foot:"以上均为马来西亚时间。由 Ray 和 Isabella 负责控制游戏时间。",
+ nav:[["now","现在"],["summary","一览"],["timeline","流程"],["info","接驳车"],["checklist","清单"],["attire","礼服"]],
+ parts:{p1:"早上・Terisa 家",p2:"St Giles 酒店",p3:"回到 Terisa 家",p4:"晚宴"},
+ roles:[["","全部"],["b","姐妹团"],["g","兄弟团"],["c","新人"],["u","宾客"]],
+ show:"显示：",
+ nowL:"现在",nextL:"下一项",inL:"还有",jump:"跳到流程中的当前事项",nowTag:"现在",
+ before:d=>d>1?`距离婚礼还有 ${d} 天`:d===1?"婚礼就在明天":"婚礼就在今天",
+ firstL:"第一项",doneT:"流程全部完成，好好享受晚宴！",noneLeft:"这一组之后没有其他安排",
+ fmt:(h,m)=>h?`${h} 小时 ${m} 分钟`:`${m} 分钟`,
+ rows:[
+ ["凌晨3:30","到 Terisa 家（峇迪上衣＋裙子）","姐妹们"],
+ ["凌晨4:30","Adam 到大堂接化妆师；在 Adam 房间化妆","Adam、Sophie"],
+ ["早上6:00","媒人到；上头仪式","媒人、Terisa"],
+ ["早上6:15","酒店大堂集合（峇迪衬衫、黑裤、黑皮鞋）","兄弟们"],
+ ["早上7:00","兄弟团到：按喇叭、放烟花、接亲","全体"],
+ ["早上8:15","游戏必须结束","Ray、Isabella",1],
+ ["早上8:15–8:30","仪式；送新娘出门；分红包","新人、父母、Isabella"],
+ ["早上8:30","出发去 St Giles 2710号房","全体"],
+ ["早上9:00","Adam 父母在大堂准备好","Adam 父母"],
+ ["最迟10:30","带 Adam 父母离开 St Giles","全体"],
+ ["上午11:00","回 Terisa 家：迎接、汤圆、戒指","新人、双方家人"],
+ ["约11:30","敬茶（1.5–2小时）；Cindy＋1位姐妹记红包","双方家人"],
+ ["下午1:00–1:30","在 Terisa 家拍照","新人"],
+ ["下午1:30–2:00","休息、换衣服","新人"],
+ ["下午2:00","出发去宴会厅","新人"],
+ ["下午2:30","Terisa 在宴会厅化妆","Terisa"],
+ ["下午3:30","出发去会场","Adam、Sophie"],
+ ["下午4:00","Adam 和 Sophie 在会场化妆","Adam、Sophie"],
+ ["下午4:15","去会场，和 Edwin 在大堂等交通","Collin 和父母、Edwin"],
+ ["下午5:00","彩排","只需双方家人"],
+ ["下午5:30","接驳车：在 St Giles 大堂（底层）集合","搭接驳车的宾客"],
+ ["下午6:00","到会场（包头鞋、海南夏日风）","宾客、姐妹们、兄弟们"]],
+ ev:[
+ {p:"p1",t:"凌晨3:30",h:"姐妹们到达 Terisa 家",l:["服装：峇迪上衣配裙子"]},
+ {t:"凌晨4:30",h:"化妆（男方）",l:["Adam 到大堂接化妆师，带到他的房间","为 Adam 和 Sophie 化妆"]},
+ {t:"早上6:00",h:"媒人到达 Terisa 家",l:["上头仪式（梳头等）"]},
+ {t:"早上6:15",h:"兄弟们在酒店大堂集合",l:["服装：峇迪衬衫、黑裤、黑皮鞋","出发，7:00前到达 Terisa 家"]},
+ {t:"早上7:00",k:1,h:"兄弟团到达（接亲开始）",o:1,l:[
+  "Ray 发信息通知 Isabella 兄弟团快到了",
+  "车子在车道上按喇叭，马上放烟花",
+  "摄影师和摄像师已就位",
+  "媒人在门外等候 Adam",
+  "<b>车门：</b>Adam 摇下车窗，给新娘的弟弟/哥哥红包，由他开车门",
+  "<b>大门：</b>付红包才能进",
+  "<b>正门：</b>6个红包交给姐妹们，然后开门",
+  ["<b>游戏：</b>兄弟团准备了10个红包，可用来“贿赂”跳过游戏",[
+   "<b>游戏1：</b>从面包上咬出“I love you”",
+   "<b>游戏2：</b>先画一幅画，再摆出画中的姿势",
+   "<b>游戏3：</b>嘴对嘴传虾饼（keropok）",
+   "<b>游戏4：</b>大家用纸笔画 Terisa，由新娘猜哪一张是 Adam 画的。同时播放歌曲，听到关键词没有蹲下的人要被锤子打",
+   "<b>游戏5：</b>Adam 说出他爱 Terisa 的理由"]],
+  ["<b>最后一关（新娘房门）：</b>",[
+   "答对问题以收集照片","按年份排好照片","赢得婚鞋，由 Adam 为 Terisa 穿上","揭开新娘头纱"]]],
+  stop:"最迟8:15结束游戏。由 Ray 和 Isabella 负责控制时间。"},
+ {t:"早上8:15–8:30",h:"揭头纱后的仪式",l:["姐妹们可以去吃东西、观礼或帮忙新娘","爸爸妈妈送 Terisa 出门","Isabella 收齐所有红包，<b>平均</b>分给姐妹们","大家记得吃东西、喝水，照顾好自己"]},
+ {p:"p2",t:"早上8:30",k:1,h:"出发前往 St Giles 2710号房（代表男方家）",l:["Terisa 和家人出门","姐妹们和兄弟们一起坐车前往","Adam 的父母需在9:00前穿戴整齐准备好。出发时打电话通知他们，然后到大堂接他们上房间"]},
+ {t:"上午9:00–10:30",h:"酒店房间内",l:["Terisa 换衣服，取下头纱","拍照，包括与父母合照","把媒人准备的那篮橘子从房间带出来"]},
+ {t:"最迟10:30",h:"带上 Adam 的父母离开 St Giles",l:[]},
+ {p:"p3",t:"上午11:00",k:1,h:"到达 Terisa 家",l:["家人迎接 Terisa","吃汤圆","交换戒指"]},
+ {t:"约11:30",h:"敬茶仪式（1.5–2小时）",l:["Cindy 和另一位姐妹负责收红包，并记录是谁给的"]},
+ {t:"下午1:00–1:30",h:"在 Terisa 家继续拍照",l:[]},
+ {t:"下午1:30–2:00",h:"新郎新娘休息、换衣服",l:["Sophie 留在 Terisa 家","父母可以先回去","交通：待定"]},
+ {p:"p4",t:"下午2:00",k:1,h:"出发前往宴会厅",l:[]},
+ {t:"下午2:30",h:"到达宴会厅",l:["Terisa 在宴会厅化妆"]},
+ {t:"下午3:30",h:"Adam 和 Sophie 出发前往会场",l:[]},
+ {t:"下午4:00",h:"Adam 和 Sophie 在会场化妆",l:[]},
+ {t:"下午4:15",h:"Collin 和父母前往会场",l:["和 Edwin 在大堂等候安排好的交通"]},
+ {t:"下午5:00",h:"会场彩排",l:["只需新郎新娘双方家人","姐妹们和兄弟们不需要到场"]},
+ {t:"下午5:30",h:"接驳车：在 St Giles 酒店大堂（底层）集合",l:["适用于搭乘晚上接驳车去晚宴的各位","人齐后马上出发","详情见“接驳车与地址”"]},
+ {t:"下午6:00",k:1,h:"宾客、姐妹们和兄弟们到达会场",l:["YiJia Theme Banquet（AB Hall）","服装：包头鞋，海南夏日风格"]}],
+ shuttle:{h:"晚宴接驳车",lead:"请在此时间前到大堂",where:"St Giles 酒店大堂（底层）",
+   dl:[["司机","Jeff"],["联系电话","TEL"],["车辆","16座客车"],["车牌","JYW6218"],["目的地","YiJia Theme Banquet（AB Hall）"]],
+   note:"接驳车会准时到达，人齐后马上出发。如果迟到或遇到问题，请直接用 WhatsApp 打电话联系。"},
+ places:{h:"地址",items:[["Terisa 家",ADDR,ADDR],["St Giles 酒店（2710号房）","St Giles Hotel, Johor Bahru","St Giles Hotel Johor Bahru"],["晚宴：YiJia Theme Banquet（AB Hall）","YiJia Theme Banquet, Johor Bahru","YiJia Theme Banquet Johor Bahru"]],open:"在地图中打开"},
+ chk:[{h:"需准备的物品",items:[["结婚戒指","Wedding rings"],["新娘手捧花","Bridal bouquet"],["接亲游戏红包","Red envelopes for door games"]]},
+      {h:"早晨待办事项",items:[["到酒店大堂接化妆师","Pick up the makeup artist from the hotel lobby","凌晨4:30"],["确认兄弟团已准备就绪","Confirm all groomsmen are ready"],["将红包及备用现金交给 Brandon","Hand red envelopes and backup cash to Brandon"],["确认手捧花及仪式用品已备齐","Confirm bouquet and ceremony items are packed"],["从酒店出发","Depart from the hotel","早上6:15–6:30"]]}],
+ chkNote:"勾选只保存在这部手机上。",
+ att:[{h:"早上秀禾",l:["拿香时请小心，不要烧到衣服。","如果有链子或珠子掉下来，请捡起来并归还给婚纱店。"]},
+      {h:"晚装及重工主纱",l:["请特别小心红酒、烟头及汽水，因为造成的污渍或损坏可能无法清除或修复。","请留意穿高跟鞋的宾客，避免礼服被踩到或损坏。"]},
+      {h:"新郎马褂",l:["早上马褂里面需要穿打底衣，确保打底衣的领口不会露出来。","搭配黑色西装裤。"]}]}
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=store.get('wd-lang','en');if(!T[lang])lang='en';
+let role=store.get('wd-role','');if(!["","b","g","c","u"].includes(role))role='';
+const fits=r=>!role||r.includes(role);
+const mins=()=>(Date.now()-DAY0)/60000;
+const li=x=>Array.isArray(x)?`<li>${x[0]}<ul class="sub">${x[1].map(s=>`<li>${s}</li>`).join('')}</ul></li>`:`<li>${x}</li>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function state(){
+  const t=mins(),idx=ES.map((s,i)=>i).filter(i=>fits(ER[i]));
+  let cur=-1,next=-1;
+  for(const i of idx){if(ES[i]<=t)cur=i;else{next=i;break}}
+  return {t,idx,cur,next};
+}
+function cd(d,m){const h=Math.floor(m/60);return d.fmt(h,Math.max(0,Math.round(m-h*60)))}
+function renderNow(){
+  const d=T[lang],s=state(),E=d.ev;let h='';
+  if(s.t<0){
+    const days=Math.ceil(-s.t/1440);
+    const first=s.idx[0];
+    h=`<div class="top"><span class="lbl">${d.nowL}</span><b>${d.before(days)}</b></div>`;
+    if(first!==undefined)h+=`<div class="nx"><span class="lbl">${d.firstL}</span><time>${E[first].t}</time><span>${E[first].h}</span><span class="in">${d.inL} ${cd(d,ES[first]-s.t)}</span></div>`;
+  }else{
+    const late=s.next<0&&(s.cur<0||s.t-ES[s.cur]>120);
+    if(s.cur>=0&&!late)h=`<div class="top"><span class="lbl">${d.nowL}</span><time>${E[s.cur].t}</time><b>${E[s.cur].h}</b></div>`;
+    else if(late)h=`<div class="top"><b>${s.t>1200?d.doneT:d.noneLeft}</b></div>`;
+    else h=`<div class="top"><span class="lbl">${d.nowL}</span><b>${d.before(0)}</b></div>`;
+    if(s.next>=0)h+=`<div class="nx"><span class="lbl">${d.nextL}</span><time>${E[s.next].t}</time><span>${E[s.next].h}</span><span class="in">${d.inL} ${cd(d,ES[s.next]-s.t)}</span></div>`;
+  }
+  h+=`<div class="ft">${s.t>=0&&s.cur>=0?`<button class="btn" id="jump" type="button">${d.jump}</button>`:''}</div>`;
+  $('now').innerHTML=h;
+  const j=$('jump');if(j)j.addEventListener('click',()=>{const el=document.querySelector('.ev.cur');if(el)el.scrollIntoView({block:'center'})});
+  // mark the timeline and summary
+  document.querySelectorAll('.ev[data-i]').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('cur',i===s.cur&&s.t>=0);el.classList.toggle('past',s.t>=0&&ES[i]<ES[s.cur]&&i!==s.cur);const tg=el.querySelector('.tag');if(tg)tg.hidden=!(i===s.cur&&s.t>=0)});
+  const curStart=s.cur>=0?ES[s.cur]:-1;
+  document.querySelectorAll('#tbody tr[data-i]').forEach(tr=>{const i=+tr.dataset.i;tr.classList.toggle('cur',s.t>=0&&RS[i]===curStart&&!tr.classList.contains('hot'));tr.classList.toggle('past',s.t>=0&&RS[i]<curStart)});
+}
+function render(){
+  const d=T[lang];
+  document.documentElement.lang=lang==='zh'?'zh-Hans':'en';document.title=d.title;
+  $('title').textContent=d.title;$('subtitle').textContent=d.sub;
+  for(const k of ['summary','timeline','info','checklist','attire'])$(k).textContent=d[k];
+  $('foot').textContent=d.foot;
+  $('nav').innerHTML=d.nav.map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+  $('roles').innerHTML=`<span>${d.show}</span>`+d.roles.map(([k,t])=>`<button type="button" class="chip" data-role="${k}" aria-pressed="${k===role}">${t}</button>`).join('');
+  $('thead').innerHTML=d.head.map(h=>`<th>${h}</th>`).join('');
+  const rows=d.rows.map((r,i)=>fits(RR[i])?`<tr data-i="${i}"${r[3]?' class="hot"':''}>${r.slice(0,3).map(c=>`<td>${c}</td>`).join('')}</tr>`:'').join('');
+  $('tbody').innerHTML=rows;
+  let lastPart='';
+  $('tl').innerHTML=d.ev.map((e,i)=>{
+    if(e.p)lastPart=e.p;
+    if(!fits(ER[i]))return '';
+    const tag=e.o?'ol':'ul';
+    return (e.p?`<li class="part" data-part="${e.p}">${d.parts[e.p]}</li>`:'')+`<li class="ev${e.k?' key':''}" data-i="${i}"><time>${e.t}</time><span class="dot"></span><div><h3>${e.h}<span class="tag" hidden>${d.nowTag}</span></h3>${e.l.length?`<${tag}>${e.l.map(li).join('')}</${tag}>`:''}${e.stop?`<p class="stop">${e.stop}</p>`:''}</div></li>`;
+  }).join('');
+  // drop part headings with nothing under them
+  document.querySelectorAll('#tl .part').forEach(p=>{const n=p.nextElementSibling;if(!n||n.classList.contains('part'))p.remove()});
+  const S=d.shuttle;
+  $('infoCards').innerHTML=`<div class="card"><h3>${S.h}</h3><p style="margin:0 0 10px">${S.lead}<br><span class="big">5:30pm</span><br>${S.where}</p><dl>${S.dl.map(([k,v])=>`<dt>${k}</dt><dd>${v==='TEL'?`<a href="${WA}" target="_blank" rel="noopener">+60 11-2773 9281</a>`:v}</dd>`).join('')}</dl><p class="note" style="margin:10px 0 0">${S.note}</p></div>`+
+    `<div class="card"><h3>${d.places.h}</h3><ul style="list-style:none;padding:0">${d.places.items.map(([n,a,q])=>`<li style="margin:0 0 12px"><div>${n}</div><div class="addr">${esc(a)}</div><a href="${maps(q)}" target="_blank" rel="noopener">${d.places.open}</a></li>`).join('')}</ul></div>`;
+  $('chkCards').innerHTML=d.chk.map((c,ci)=>`<div class="card"><h3>${c.h}</h3><ul class="chk">${c.items.map((it,ii)=>{const id='chk-'+ci+'-'+ii;return `<li><label><input type="checkbox" id="${id}" ${store.get(id,'')==='1'?'checked':''}><span>${it[2]?`<time>${it[2]}</time> · `:''}${it[0]}<span class="zh2">${it[1]}</span></span></label></li>`}).join('')}</ul></div>`).join('')+`<p class="note" style="margin:0">${d.chkNote}</p>`;
+  $('attCards').innerHTML=d.att.map(a=>`<div class="card"><h3>${a.h}</h3><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+  $('b-en').setAttribute('aria-pressed',lang==='en');$('b-zh').setAttribute('aria-pressed',lang==='zh');
+  renderNow();
+}
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-role]');if(r){role=r.dataset.role;store.set('wd-role',role);render();return}
+});
+document.addEventListener('change',e=>{if(e.target.matches('.chk input'))store.set(e.target.id,e.target.checked?'1':'')});
+$('b-en').addEventListener('click',()=>{lang='en';store.set('wd-lang',lang);render()});
+$('b-zh').addEventListener('click',()=>{lang='zh';store.set('wd-lang',lang);render()});
+render();
+const tick=setInterval(renderNow,30000);
+}
+</script>
+</body>
+</html>
